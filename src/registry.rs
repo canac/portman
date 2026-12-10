@@ -350,8 +350,7 @@ impl Registry {
                 project
                     .directory
                     .as_ref()
-                    .map(|directory| directory.components().count())
-                    .unwrap_or_default()
+                    .map_or_default(|directory| directory.components().count())
             }))
     }
 

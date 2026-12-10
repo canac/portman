@@ -53,12 +53,10 @@ fn format_project(name: &str, project: &Project) -> String {
     let directory = project
         .directory
         .as_ref()
-        .map(|directory| format!(" ({})", directory.display()))
-        .unwrap_or_default();
+        .map_or_default(|directory| format!(" ({})", directory.display()));
     let linked_port = project
         .linked_port
-        .map(|port| format!(" -> :{port}"))
-        .unwrap_or_default();
+        .map_or_default(|port| format!(" -> :{port}"));
     format!("{name} :{}{linked_port}{directory}", project.port)
 }
 
@@ -252,12 +250,8 @@ fn run(
                 let directory = project
                     .directory
                     .as_ref()
-                    .map(|directory| directory.display().to_string())
-                    .unwrap_or_default();
-                let linked_port = project
-                    .linked_port
-                    .map(|port| port.to_string())
-                    .unwrap_or_default();
+                    .map_or_default(|directory| directory.display().to_string());
+                let linked_port = project.linked_port.map_or_default(|port| port.to_string());
                 if deps.is_tty() {
                     let _ = write!(
                         output,

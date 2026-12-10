@@ -22,16 +22,12 @@ fn generate_gallery_index(registry: &Registry) -> String {
         .iter_projects()
         .fold(String::new(), |mut output, (name, project)| {
             let port = project.port;
-            let directory = project
-                .directory
-                .as_ref()
-                .map(|directory| {
-                    format!(
-                        "\n          <p class=\"monospace\">\"{}\"</p>",
-                        directory.display()
-                    )
-                })
-                .unwrap_or_default();
+            let directory = project.directory.as_ref().map_or_default(|directory| {
+                format!(
+                    "\n          <p class=\"monospace\">\"{}\"</p>",
+                    directory.display()
+                )
+            });
             let _ = write!(
                 output,
                 r#"
@@ -113,9 +109,9 @@ pub fn generate_caddyfile(deps: &impl DataDir, registry: &Registry) -> Result<St
     let projects = registry
         .iter_projects()
         .fold(String::new(), |mut output, (name, project)| {
-            let linked_port = project.linked_port.map( |port| {
+            let linked_port = project.linked_port.map_or_default( |port| {
                 format!(", http://localhost:{port}")
-            }).unwrap_or_default();
+            });
             let port = project.port;
             let _ = write!(
                 output,
